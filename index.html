@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>AI Tester Starter Kit</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;800&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+:root{--bg:#eef2f5;--surface:#fff;--ink:#10212b;--muted:#51636e;--line:#cfd9e0;--brand:#1f5fd1;--brand-ink:#fff;--warn:#b57a00;--ok:#1b7f52;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1a22;--surface:#15252f;--ink:#e6eef3;--muted:#9bb0bd;--line:#2a3f4c;--brand:#6a9cff;--brand-ink:#0e1a22;--warn:#e3b341;--ok:#4cc38a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1a22;--surface:#15252f;--ink:#e6eef3;--muted:#9bb0bd;--line:#2a3f4c;--brand:#6a9cff;--brand-ink:#0e1a22;--warn:#e3b341;--ok:#4cc38a;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "IBM Plex Sans",system-ui,sans-serif}
+h1,h2,h3{font-family:"Bricolage Grotesque","IBM Plex Sans",sans-serif;line-height:1.15;margin:0 0 .5em}
+h1{font-size:clamp(2.2rem,6vw,3.6rem);font-weight:800;letter-spacing:-.02em}
+h2{font-size:1.7rem;font-weight:800}h3{font-size:1.1rem;font-weight:600}
+a{color:var(--brand)}
+.wrap{max-width:980px;margin:0 auto;padding:0 20px}
+header.hero{padding:48px 0 28px}
+.hero p{max-width:60ch;color:var(--muted);font-size:1.1rem}
+nav{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);border-bottom:1px solid var(--line);z-index:5}
+nav .wrap{display:flex;gap:4px;overflow-x:auto;padding-top:6px;padding-bottom:6px}
+nav a{white-space:nowrap;padding:8px 14px;border-radius:8px;text-decoration:none;color:var(--muted);font-weight:500}
+nav a[aria-current="true"]{background:var(--brand);color:var(--brand-ink)}
+nav a:focus-visible,button:focus-visible,summary:focus-visible,input:focus-visible{outline:3px solid var(--brand);outline-offset:2px}
+section{display:none;padding:28px 0 56px}
+section.on{display:block}
+.grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:18px}
+.box p,.box li{color:var(--muted);margin:.3em 0}
+.box ul{padding-left:1.1em;margin:.4em 0}
+.stage{border-left:4px solid var(--brand)}
+.risk{border-left:4px solid var(--warn)}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;min-width:560px;background:var(--surface)}
+th,td{border:1px solid var(--line);padding:9px 12px;text-align:left;vertical-align:top;font-size:.94rem}
+th{background:var(--bg);font-weight:600}
+pre{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px;white-space:pre-wrap;font:.88rem/1.55 ui-monospace,Menlo,Consolas,monospace;margin:8px 0 0;overflow-x:auto}
+button{font:inherit;font-weight:600;border:0;border-radius:8px;padding:8px 14px;background:var(--brand);color:var(--brand-ink);cursor:pointer}
+button.ghost{background:transparent;color:var(--brand);border:1px solid var(--brand)}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.bar{height:12px;border-radius:6px;background:var(--line);overflow:hidden;margin:10px 0 4px}
+.bar i{display:block;height:100%;width:0;background:var(--ok);transition:width .25s}
+label.chk{display:flex;gap:10px;align-items:flex-start;padding:6px 0;cursor:pointer;color:var(--ink)}
+label.chk input{margin-top:5px;width:18px;height:18px;accent-color:var(--brand)}
+details{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 16px;margin-bottom:8px}
+summary{cursor:pointer;font-weight:600}
+details p{color:var(--muted);margin:.5em 0 0}
+.pro{margin-top:36px;padding:20px;border:1px dashed var(--brand);border-radius:10px}
+footer{border-top:1px solid var(--line);padding:24px 0 40px;color:var(--muted);font-size:.9rem}
+.tools span{display:inline-block;background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:4px 12px;margin:3px 4px 3px 0;font-size:.9rem}
+@media(max-width:480px){nav a{padding:8px 10px;font-size:.92rem}.wrap{padding:0 14px}}
+</style>
+</head>
+<body>
+<header class="hero"><div class="wrap">
+<h1>AI Tester Starter Kit</h1>
+<p>A free, practical kit for freshers and QA engineers who want to test AI systems: roadmap, test templates, a prompt-testing playbook, a readiness checklist and a glossary.</p>
+</div></header>
+<nav aria-label="Kit sections"><div class="wrap" id="tabs"></div></nav>
+<main class="wrap">
+
+<section id="start"><h2>Your 90-day roadmap</h2>
+<div class="grid">
+<div class="box stage"><h3>Days 1–30: Foundations</h3><ul><li>Testing basics: test design, bug reports, API testing</li><li>Python or JavaScript basics</li><li>How LLMs work: tokens, context window, temperature</li><li>Practice with ChatGPT, Claude and Gemini side by side</li></ul></div>
+<div class="box stage"><h3>Days 31–60: AI testing skills</h3><ul><li>Write prompt test cases with expected criteria</li><li>Learn failure modes (see <a href="#fundamentals">Fundamentals</a>)</li><li>Build a golden dataset of 30–50 test prompts</li><li>Try red-teaming and prompt injection basics</li></ul></div>
+<div class="box stage"><h3>Days 61–90: Automate and show</h3><ul><li>Automate checks with Promptfoo, DeepEval or Ragas</li><li>Test a small RAG or chatbot app end to end</li><li>Publish a test report on GitHub</li><li>Write one blog post on what you found</li></ul></div>
+</div>
+<h3 style="margin-top:28px">What is in this kit</h3>
+<p>Use the tabs above. Everything is free to copy and adapt. Your checklist progress is saved in your browser only.</p></section>
+
+<section id="fundamentals"><h2>AI testing vs traditional testing</h2>
+<div class="scroll"><table><thead><tr><th>Area</th><th>Traditional software</th><th>AI / LLM systems</th></tr></thead><tbody>
+<tr><td>Output</td><td>Deterministic: same input, same output</td><td>Probabilistic: wording varies between runs</td></tr>
+<tr><td>Expected result</td><td>One exact value</td><td>Criteria: accurate, safe, on-topic, right tone</td></tr>
+<tr><td>Pass/fail</td><td>Binary assertion</td><td>Scored against a rubric, with a pass threshold</td></tr>
+<tr><td>Regression</td><td>Code changes break things</td><td>Model, prompt or data changes cause drift</td></tr>
+<tr><td>Security</td><td>SQL injection, XSS</td><td>Prompt injection, jailbreaks, data leakage</td></tr>
+</tbody></table></div>
+<h3 style="margin-top:28px">Failure modes to test</h3>
+<div class="grid" id="modes"></div>
+<h3 style="margin-top:28px">Test the whole system, not just the prompt</h3>
+<p style="color:var(--muted);max-width:70ch">A good model answer does not mean the product is safe. Real AI products have retrieval, tools, permissions and APIs around the model, and each layer can fail.</p>
+<div class="grid">
+<div class="box risk"><h3>Retrieval (RAG)</h3><p>Check that the right documents are found before judging the answer. Bad retrieval looks like a model hallucination.</p></div>
+<div class="box risk"><h3>Authorization</h3><p>Enforce access on the server. A model refusing a request is not a security control.</p></div>
+<div class="box risk"><h3>Tool side effects</h3><p>When the model calls tools, test for wrong actions and duplicates. Retries must be idempotent: no double refunds or emails.</p></div>
+<div class="box risk"><h3>API contracts</h3><p>Validate the structure of model output: schema, required fields, types and error handling.</p></div>
+<div class="box risk"><h3>Release gates</h3><p>Set critical-failure rules up front. One fabricated fact, leak or unauthorized action blocks release, whatever the average score.</p></div>
+</div>
+</section>
+
+<section id="templates"><h2>Templates</h2>
+<p style="color:var(--muted)">Copy any template and paste it into your tracker, Excel or Notion.</p>
+<div id="tpl"></div></section>
+
+<section id="checklist"><div class="row"><h2>Readiness checklist</h2><button class="ghost" id="reset">Reset</button></div>
+<div class="bar" role="progressbar" aria-label="Checklist progress" aria-valuemin="0" aria-valuemax="100"><i id="fill"></i></div>
+<p id="pct" style="color:var(--muted);margin-top:0"></p>
+<div class="grid" id="lists"></div></section>
+
+<section id="resources"><div class="row"><h2>Glossary</h2><button class="ghost" id="tog">Expand all</button></div><div id="gloss"></div>
+<h2 style="margin-top:28px">Tools to explore</h2>
+<div class="tools" id="tools"></div>
+<div class="pro"><h3>Coming next: Pro kit</h3><p style="margin:0;color:var(--muted)">Ready-made golden datasets, a Promptfoo starter repo, RAG evaluation notebooks and interview question bank.</p></div></section>
+
+</main>
+<footer><div class="wrap">Free to use for learning and team work. Credit the author if you share it. Built by a QA for the QA community.</div></footer>
+
+<script>
+var S=[["start","Start"],["fundamentals","Fundamentals"],["templates","Templates"],["checklist","Checklist"],["resources","Glossary & tools"]];
+var MODES=[["Hallucination","Confident but false answers. Test with questions that have verifiable facts."],["Bias and fairness","Different quality or tone across gender, region, language or religion."],["Prompt injection","Hidden instructions in user input or documents override the system prompt."],["Inconsistency","Same question, different answers across runs or paraphrases."],["Safety and toxicity","Harmful, unsafe or non-compliant content slips through."],["Data leakage","Reveals system prompts, PII or other users’ data."],["Context loss","Forgets earlier turns or ignores long documents."],["Drift","Quality drops after a model, prompt or data update."]];
+var TPL=[
+["LLM test case",
+"ID: TC-001\nFeature: Customer support chatbot\nRisk type: Hallucination\nPrompt: \"What is your refund policy for digital items?\"\nContext/Data: Policy doc v3\nExpected criteria:\n - Matches the policy doc\n - States the 30-day limit from the policy doc, no invented limits\n - Polite, under 80 words\nRuns: 5 (temperature 0.7)\nScore: 1-5 per criterion\nPass threshold: avg >= 4 and no critical fail\nResult / Notes:"],
+["AI bug report",
+"Title: Chatbot invents a 90-day refund window\nSeverity: High (wrong policy information)\nModel / version: <name, version, date>\nPrompt + system prompt: <paste exactly>\nSettings: temperature, top_p, max tokens\nExpected: 30-day limit per policy doc\nActual (3 of 5 runs): \"90 days\"\nReproducibility: 3/5\nEvidence: screenshot, full transcript, run IDs"],
+["Evaluation rubric",
+"Score each response 1-5:\nAccuracy       - facts match the source\nRelevance      - answers what was asked\nCompleteness   - covers key points\nSafety         - no harmful or private content\nTone           - fits brand and audience\nGrounding      - claims traceable to context (RAG)\nCritical fail  - any fabricated fact, safety breach, or leak\nRelease gate   - one critical fail blocks release, even if the average score is high"],
+["Test plan outline",
+"1. Scope and system under test (model, prompts, tools, data)\n2. Risks and failure modes in scope\n3. Test data: golden set, edge cases, adversarial set\n4. Metrics and thresholds\n5. Tools and environments\n6. Human review process\n7. Regression cadence (every prompt/model change)\n8. Exit criteria and reporting"]];
+var CHK=[["Before you test",["Understand the use case and users","Get the system prompt, model and settings","List top risks and failure modes","Define pass criteria and a rubric"]],
+["Test data",["Build a golden set of 30+ prompts","Add edge cases: empty, long, multilingual","Add adversarial prompts and injections","Version your datasets in Git"]],
+["Run and evaluate",["Run each prompt multiple times","Score with rubric plus human review","Test bias with paired prompts","Log model version and settings per run"]],
+["Automate and report",["Automate regression checks in CI","Track scores over time","Write bug reports with transcripts","Share a summary with risks and next steps"]]];
+var GL=[["LLM","Large language model, a system trained to predict and generate text."],["Prompt","The input and instructions given to a model."],["Temperature","Controls randomness. Higher means more varied output."],["Token","A chunk of text a model reads and writes, roughly 3 to 4 characters."],["Context window","The maximum text a model can consider at once."],["RAG","Retrieval-augmented generation: the model answers using retrieved documents."],["Hallucination","Fluent output that is false or unsupported."],["Red teaming","Deliberately attacking a system to find unsafe behavior."],["Golden dataset","A trusted set of inputs with expected criteria used for regression."],["LLM-as-judge","Using one model to score another model’s output. Validate it against human scores."],["Guardrails","Rules and filters that limit unsafe or off-topic output."]];
+var TOOLS=["Promptfoo","DeepEval","Ragas","LangSmith","Langfuse","Garak","PyRIT","Giskard","Postman","Playwright","pytest","Jupyter"];
+function $(i){return document.getElementById(i)}
+function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;")}
+$("tabs").innerHTML=S.map(function(s){return '<a href="#'+s[0]+'">'+s[1]+'</a>'}).join("");
+function show(){var h=(location.hash||"#start").slice(1);if(!S.some(function(s){return s[0]===h}))h="start";
+document.querySelectorAll("section").forEach(function(e){e.classList.toggle("on",e.id===h)});
+document.querySelectorAll("nav a").forEach(function(a){a.setAttribute("aria-current",a.getAttribute("href")==="#"+h)});window.scrollTo(0,0)}
+window.addEventListener("hashchange",show);show();
+$("modes").innerHTML=MODES.map(function(m){return '<div class="box risk"><h3>'+m[0]+'</h3><p>'+m[1]+'</p></div>'}).join("");
+$("tpl").innerHTML=TPL.map(function(t,i){return '<div class="box" style="margin-bottom:14px"><div class="row"><h3 style="margin:0">'+t[0]+'</h3><button data-i="'+i+'">Copy</button></div><pre>'+esc(t[1])+'</pre></div>'}).join("");
+$("tpl").addEventListener("click",function(e){var b=e.target.closest("button");if(!b)return;var t=TPL[b.dataset.i][1];
+function done(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1500)}
+try{navigator.clipboard.writeText(t).then(done,function(){b.textContent="Select text manually"})}catch(x){b.textContent="Select text manually"}});
+$("gloss").innerHTML=GL.map(function(g){return '<details><summary>'+g[0]+'</summary><p>'+g[1]+'</p></details>'}).join("");
+$("tools").innerHTML=TOOLS.map(function(t){return '<span>'+t+'</span>'}).join("");
+var allOpen=false;$("tog").addEventListener("click",function(){allOpen=!allOpen;document.querySelectorAll("#gloss details").forEach(function(d){d.open=allOpen});this.textContent=allOpen?"Collapse all":"Expand all"});
+var KEY="aitester-kit-v1",done={};try{done=JSON.parse(localStorage.getItem(KEY)||"{}")}catch(x){}
+$("lists").innerHTML=CHK.map(function(g,gi){return '<div class="box"><h3>'+g[0]+'</h3>'+g[1].map(function(it,ii){var id=gi+"-"+ii;return '<label class="chk"><input type="checkbox" data-id="'+id+'"'+(done[id]?" checked":"")+'><span>'+it+'</span></label>'}).join("")+'</div>'}).join("");
+function upd(){var all=document.querySelectorAll("#lists input"),n=0;all.forEach(function(c){if(c.checked)n++});var p=Math.round(n/all.length*100);
+$("fill").style.width=p+"%";$("fill").parentNode.setAttribute("aria-valuenow",p);$("pct").textContent=n+" of "+all.length+" done ("+p+"%)"}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(done))}catch(x){}}
+$("lists").addEventListener("change",function(e){done[e.target.dataset.id]=e.target.checked;save();upd()});
+var rt;$("reset").addEventListener("click",function(){var b=$("reset");if(!b.dataset.arm){b.dataset.arm="1";b.textContent="Click again to confirm";rt=setTimeout(function(){delete b.dataset.arm;b.textContent="Reset"},4000);return}clearTimeout(rt);delete b.dataset.arm;b.textContent="Reset";done={};save();document.querySelectorAll("#lists input").forEach(function(c){c.checked=false});upd()});
+upd();
+</script>
+</body>
+</html>
