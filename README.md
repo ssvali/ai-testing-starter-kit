@@ -1,4 +1,4 @@
-# AI Tester Starter Kit
+# ![AI Tester Starter Kit preview](screenshot.png)
 
 A free, practical starter kit for freshers and QA engineers who want to learn how to test AI and LLM systems.
 
