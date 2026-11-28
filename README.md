@@ -30,8 +30,10 @@ Visit the live site, or open `index.html` in any browser. No install, build step
 
 1. Fork this repository
 2. Go to **Settings > Pages**
-3. Under **Branch**, choose `main` and `/ (root)`, then save
-4. Your site will be live at `https://YOUR-USERNAME.github.io/ai-testing-starter-kit/`
+3. Under **Build and deployment**, set Source to **Deploy from a branch**, choose `main` and `/ (root)`, then save
+4. After a minute or two, your site will be live at `https://YOUR-USERNAME.github.io/YOUR-REPO-NAME/`
+
+Please keep the credit to the original author and follow the license below.
 
 ## Coming soon: Pro kit
 
